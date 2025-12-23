@@ -23,11 +23,12 @@ class CompanyController extends Controller
             
                 $allUserIds = $adminIds->merge($memberIds);
 
+                $urldata= Url::wherein('user_id', $allUserIds);
                 return [
                     'company_name' => $companyName,
                     'total_users' => $allUserIds->count(),
-                    'total_urls' => Url::whereIn('user_id', $allUserIds)->count(),
-                    'total_hits' => Url::whereIn('user_id', $allUserIds)->sum('clicks'),
+                    'total_urls' => $urldata->count(),
+                    'total_hits' => $urldata->sum('clicks'),
                 ];
             })
             ->values(); 
